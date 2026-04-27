@@ -1,0 +1,111 @@
+// script.js
+
+// 1. Date & Ticker Setup
+document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }).toUpperCase();
+
+// 2. Countdown Timer
+const miamiGPDate = new Date("May 3, 2026 15:00:00").getTime();
+
+const countdownFn = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = miamiGPDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("cd-days").textContent = days.toString().padStart(2, '0');
+    document.getElementById("cd-hours").textContent = hours.toString().padStart(2, '0');
+    document.getElementById("cd-mins").textContent = minutes.toString().padStart(2, '0');
+    document.getElementById("cd-secs").textContent = seconds.toString().padStart(2, '0');
+
+    if (distance < 0) {
+        clearInterval(countdownFn);
+        document.getElementById("countdown").innerHTML = "<h3>RACE HAS STARTED</h3>";
+    }
+}, 1000);
+
+// 3. Data Population
+
+const driversStandings = [
+    { pos: 1, name: "Andrea Kimi Antonelli", pts: 97, team: "mercedes", tag: "MER" },
+    { pos: 2, name: "George Russell", pts: 84, team: "mercedes", tag: "MER" },
+    { pos: 3, name: "Charles Leclerc", pts: 68, team: "ferrari", tag: "FER" },
+    { pos: 4, name: "Lewis Hamilton", pts: 59, team: "ferrari", tag: "FER" },
+    { pos: 5, name: "Max Verstappen", pts: 52, team: "redbull", tag: "RBR" },
+    { pos: 6, name: "Lando Norris", pts: 48, team: "mclaren", tag: "MCL" },
+    { pos: 7, name: "Oscar Piastri", pts: 35, team: "mclaren", tag: "MCL" },
+    { pos: 8, name: "Fernando Alonso", pts: 22, team: "aston", tag: "AMR" }
+];
+
+const constructorsStandings = [
+    { pos: 1, name: "Mercedes", pts: 181, team: "mercedes", tag: "MER" },
+    { pos: 2, name: "Ferrari", pts: 127, team: "ferrari", tag: "FER" },
+    { pos: 3, name: "McLaren", pts: 83, team: "mclaren", tag: "MCL" },
+    { pos: 4, name: "Red Bull Racing", pts: 65, team: "redbull", tag: "RBR" },
+    { pos: 5, name: "Aston Martin", pts: 31, team: "aston", tag: "AMR" }
+];
+
+const calendar2026 = [
+    { rnd: 1, name: "Bahrain Grand Prix", date: "Feb 28 - Mar 2", completed: true },
+    { rnd: 2, name: "Saudi Arabian Grand Prix", date: "Mar 6 - 8", completed: true },
+    { rnd: 3, name: "Australian Grand Prix", date: "Mar 20 - 22", completed: true },
+    { rnd: 4, name: "Japanese Grand Prix", date: "Apr 3 - 5", completed: true },
+    { rnd: 5, name: "Chinese Grand Prix", date: "Apr 17 - 19", completed: true },
+    { rnd: 6, name: "Miami Grand Prix", date: "May 1 - 3", next: true },
+    { rnd: 7, name: "Emilia Romagna Grand Prix", date: "May 15 - 17" },
+    { rnd: 8, name: "Monaco Grand Prix", date: "May 22 - 24" },
+    { rnd: 9, name: "Canadian Grand Prix", date: "Jun 5 - 7" },
+    { rnd: 10, name: "Spanish Grand Prix", date: "Jun 19 - 21" }
+];
+
+// Populate Standings
+function renderStandings(containerId, data) {
+    const list = document.querySelector(`#${containerId} .standings-list`);
+    let html = '';
+    data.forEach(item => {
+        html += `
+            <li class="standing-row">
+                <span class="standing-pos">${item.pos}</span>
+                <span class="standing-name">${item.name} <span class="team-tag ${item.team}">${item.tag}</span></span>
+                <span class="standing-pts">${item.pts} PTS</span>
+            </li>
+        `;
+    });
+    list.innerHTML = html;
+}
+
+renderStandings('drivers-standings', driversStandings);
+renderStandings('constructors-standings', constructorsStandings);
+
+// Populate Calendar
+const calList = document.getElementById('calendar-list');
+let calHtml = '';
+calendar2026.forEach(race => {
+    let classes = 'calendar-item';
+    if(race.completed) classes += ' completed';
+    if(race.next) classes += ' next';
+    
+    calHtml += `
+        <li class="${classes}">
+            <div>
+                <div class="race-name">Round ${race.rnd}: ${race.name}</div>
+                ${race.next ? '<div class="race-date" style="color:var(--accent-color); font-weight:bold; margin-top:5px;">NEXT RACE</div>' : ''}
+            </div>
+            <div class="race-date">${race.date}</div>
+        </li>
+    `;
+});
+calList.innerHTML = calHtml;
+
+// Tab Switching logic
+window.switchTab = function(tabName) {
+    // Buttons
+    document.querySelectorAll('.tab').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    // Content
+    document.querySelectorAll('.standings-content').forEach(content => content.classList.remove('active'));
+    document.getElementById(`${tabName}-standings`).classList.add('active');
+};

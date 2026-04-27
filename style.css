@@ -1,0 +1,411 @@
+/* style.css */
+:root {
+    /* Editorial Theme Colors */
+    --bg-color: #1a1a1a; /* Carbon Black */
+    --text-primary: #f5f2eb; /* Paper Cream */
+    --text-secondary: #999999;
+    --accent-color: #e32219; /* Ferrari Red */
+    --rule-color: rgba(245, 242, 235, 0.15);
+    
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-mono: 'Space Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Ticker Section */
+.ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--accent-color);
+    color: #fff;
+    padding: 8px 0;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #fff;
+}
+
+.ticker {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker 25s linear infinite;
+}
+
+.ticker__item {
+    padding: 0 2rem;
+}
+
+@keyframes ticker {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); } /* Assuming duplicated items */
+}
+
+/* Layout */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Header / Masthead */
+.masthead {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.masthead-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+}
+
+.site-title {
+    font-family: var(--font-serif);
+    font-size: 6rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+}
+
+.greeting h2 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--accent-color);
+}
+
+.greeting p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
+.heavy-rule {
+    border: none;
+    border-top: 4px solid var(--text-primary);
+    margin-top: 3rem;
+}
+
+.light-rule {
+    border: none;
+    border-top: 1px solid var(--rule-color);
+    margin: 2rem 0;
+}
+
+/* Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+/* Modules */
+.module {
+    margin-bottom: 3rem;
+}
+
+.module-title {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--rule-color);
+    padding-bottom: 1rem;
+}
+
+/* Countdown */
+.gp-info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.gp-flag {
+    font-size: 3rem;
+}
+
+.gp-details h4 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    margin-bottom: 0.2rem;
+}
+
+.gp-details p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.gp-date {
+    color: var(--accent-color) !important;
+    font-weight: 600;
+    margin-top: 0.2rem;
+}
+
+.countdown {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: rgba(255,255,255,0.03);
+    padding: 2rem;
+    border-radius: 8px;
+    border: 1px solid var(--rule-color);
+}
+
+.time-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.time-block .number {
+    font-family: var(--font-mono);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.time-block .label {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
+.colon {
+    font-family: var(--font-mono);
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Calendar */
+.calendar-list {
+    list-style: none;
+}
+
+.calendar-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px dashed var(--rule-color);
+}
+
+.calendar-item.completed {
+    opacity: 0.5;
+}
+
+.calendar-item.next {
+    background: rgba(227, 34, 25, 0.1);
+    border-radius: 4px;
+    padding: 1rem;
+    border-bottom: none;
+}
+
+.race-name {
+    font-family: var(--font-sans);
+    font-weight: 600;
+}
+
+.race-date {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Standings */
+.standings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--rule-color);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+}
+
+.standings-header .module-title {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.tabs {
+    display: flex;
+    gap: 1rem;
+}
+
+.tab {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-bottom: 0.2rem;
+}
+
+.tab.active {
+    color: var(--accent-color);
+    font-weight: 700;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.standings-content {
+    display: none;
+}
+
+.standings-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.standings-list {
+    list-style: none;
+}
+
+.standing-row {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--rule-color);
+}
+
+.standing-pos {
+    font-family: var(--font-mono);
+    width: 30px;
+    color: var(--text-secondary);
+}
+
+.standing-name {
+    flex-grow: 1;
+    font-weight: 600;
+    font-family: var(--font-sans);
+}
+
+.standing-pts {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.team-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 10px;
+    color: #fff;
+}
+
+/* Team Colors */
+.ferrari { background-color: var(--accent-color); }
+.mercedes { background-color: #27F4D2; color: #000; }
+.redbull { background-color: #3671C6; }
+.mclaren { background-color: #FF8000; }
+.aston { background-color: #229971; }
+
+/* News */
+.news-item {
+    margin-bottom: 2rem;
+}
+
+.news-item.highlight {
+    padding-left: 1.5rem;
+    border-left: 4px solid var(--accent-color);
+}
+
+.news-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.news-item h4 {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+}
+
+.news-item p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.podium-list {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.podium-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+}
+
+.pos {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    margin-right: 1rem;
+    color: var(--text-secondary);
+}
+
+/* Footer */
+.site-footer {
+    text-align: center;
+    padding: 3rem 0 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--rule-color);
+    margin-top: 3rem;
+}

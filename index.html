@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Pit Wall | Sam Pablo's F1 Dashboard</title>
+    <meta name="description" content="Personal F1 Dashboard featuring live countdown, standings, calendar, and latest news.">
+    
+    <!-- Google Fonts: Editorial Serif, Clean Sans, and Monospace for numbers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top News Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker__item">🏎️ 2026 SEASON IN FULL SWING</div>
+            <div class="ticker__item">🔴 SCUDERIA FERRARI UPDATES BROUGHT TO MIAMI</div>
+            <div class="ticker__item">⏱️ ANTONELLI MAINTAINS CHAMPIONSHIP LEAD</div>
+            <div class="ticker__item">⭐ HAMILTON EYES HOME VICTORY IN SILVERSTONE AHEAD</div>
+            <div class="ticker__item">🔥 RED BULL SEEKING TO REGAIN PACE</div>
+            <!-- Duplicated for infinite scroll -->
+            <div class="ticker__item">🏎️ 2026 SEASON IN FULL SWING</div>
+            <div class="ticker__item">🔴 SCUDERIA FERRARI UPDATES BROUGHT TO MIAMI</div>
+            <div class="ticker__item">⏱️ ANTONELLI MAINTAINS CHAMPIONSHIP LEAD</div>
+            <div class="ticker__item">⭐ HAMILTON EYES HOME VICTORY IN SILVERSTONE AHEAD</div>
+            <div class="ticker__item">🔥 RED BULL SEEKING TO REGAIN PACE</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="masthead">
+            <div class="masthead-top">
+                <span class="vol">VOL. 1 / 2026</span>
+                <span class="date" id="current-date">APRIL 27, 2026</span>
+            </div>
+            <h1 class="site-title">THE PIT WALL</h1>
+            <div class="greeting">
+                <h2>Welcome back, Sam Pablo.</h2>
+                <p>Your personalized command center. Focused on Hamilton. Forza Ferrari.</p>
+            </div>
+            <hr class="heavy-rule">
+        </header>
+
+        <!-- Main Dashboard Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Column: Countdown & Calendar -->
+            <div class="column-left">
+                
+                <!-- Countdown Section -->
+                <section class="module countdown-module">
+                    <h3 class="module-title">NEXT GRAND PRIX</h3>
+                    <div class="gp-info">
+                        <div class="gp-flag">🇺🇸</div>
+                        <div class="gp-details">
+                            <h4>Miami Grand Prix</h4>
+                            <p>Miami International Autodrome</p>
+                            <p class="gp-date">May 1 - 3, 2026</p>
+                        </div>
+                    </div>
+                    <div class="countdown" id="countdown">
+                        <div class="time-block"><span id="cd-days" class="number">--</span><span class="label">DAYS</span></div>
+                        <span class="colon">:</span>
+                        <div class="time-block"><span id="cd-hours" class="number">--</span><span class="label">HRS</span></div>
+                        <span class="colon">:</span>
+                        <div class="time-block"><span id="cd-mins" class="number">--</span><span class="label">MINS</span></div>
+                        <span class="colon">:</span>
+                        <div class="time-block"><span id="cd-secs" class="number">--</span><span class="label">SECS</span></div>
+                    </div>
+                </section>
+
+                <hr class="light-rule">
+
+                <!-- Calendar Section -->
+                <section class="module calendar-module">
+                    <h3 class="module-title">2026 CALENDAR</h3>
+                    <ul class="calendar-list" id="calendar-list">
+                        <!-- Populated via JS -->
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Right Column: Standings & News -->
+            <div class="column-right">
+                
+                <!-- Standings Section -->
+                <section class="module standings-module">
+                    <div class="standings-header">
+                        <h3 class="module-title">CHAMPIONSHIP STANDINGS</h3>
+                        <div class="tabs">
+                            <button class="tab active" onclick="switchTab('drivers')">Drivers</button>
+                            <button class="tab" onclick="switchTab('constructors')">Constructors</button>
+                        </div>
+                    </div>
+                    
+                    <div id="drivers-standings" class="standings-content active">
+                        <ul class="standings-list">
+                            <!-- Populated via JS -->
+                        </ul>
+                    </div>
+                    
+                    <div id="constructors-standings" class="standings-content">
+                        <ul class="standings-list">
+                            <!-- Populated via JS -->
+                        </ul>
+                    </div>
+                </section>
+
+                <hr class="light-rule">
+
+                <!-- Last Race & News Section -->
+                <section class="module news-module">
+                    <h3 class="module-title">PADDOCK INTEL</h3>
+                    
+                    <article class="news-item highlight">
+                        <div class="news-meta">LATEST REPORT</div>
+                        <h4>Hamilton targets crucial updates ahead of Miami</h4>
+                        <p>With Ferrari bringing a significant floor update to the United States, Lewis Hamilton believes the Scuderia is well-positioned to challenge the Mercedes dominance seen early this season.</p>
+                    </article>
+
+                    <article class="news-item">
+                        <div class="news-meta">LAST RACE: SAUDI ARABIA</div>
+                        <h4>Podium Results</h4>
+                        <ol class="podium-list">
+                            <li><span class="pos">P1</span> A. Antonelli <span class="team-tag mercedes">MER</span></li>
+                            <li><span class="pos">P2</span> G. Russell <span class="team-tag mercedes">MER</span></li>
+                            <li><span class="pos">P3</span> L. Hamilton <span class="team-tag ferrari">FER</span></li>
+                        </ol>
+                    </article>
+                    
+                </section>
+            </div>
+            
+        </main>
+
+        <footer class="site-footer">
+            <p>Built for Sam Pablo. Powered by raw passion for F1.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
