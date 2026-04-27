@@ -61,14 +61,19 @@ const calendar2026 = [
 ];
 
 // Populate Standings
-function renderStandings(containerId, data) {
+function renderStandings(containerId, data, inlineImage = false) {
     const list = document.querySelector(`#${containerId} .standings-list`);
     let html = '';
     data.forEach(item => {
+        let nameHtml = `<span style="margin-right:8px;">${item.flag}</span>${item.name}`;
+        if (inlineImage && item.img) {
+            nameHtml += ` <img src="${item.img}" alt="car" style="height:24px; width:auto; margin-left:10px; border-radius:2px; vertical-align:middle;">`;
+        }
+        
         html += `
-            <li class="standing-row" data-img="${item.img || ''}">
+            <li class="standing-row" ${!inlineImage ? `data-img="${item.img || ''}"` : ''}>
                 <span class="standing-pos">${item.pos}</span>
-                <span class="standing-name"><span style="margin-right:8px;">${item.flag}</span>${item.name} <span class="team-tag ${item.team}">${item.tag}</span></span>
+                <span class="standing-name">${nameHtml} <span class="team-tag ${item.team}">${item.tag}</span></span>
                 <span class="standing-pts">${item.pts} PTS</span>
             </li>
         `;
@@ -76,8 +81,8 @@ function renderStandings(containerId, data) {
     list.innerHTML = html;
 }
 
-renderStandings('drivers-standings', driversStandings);
-renderStandings('constructors-standings', constructorsStandings);
+renderStandings('drivers-standings', driversStandings, false);
+renderStandings('constructors-standings', constructorsStandings, true);
 
 // Populate Calendar
 const calList = document.getElementById('calendar-list');
