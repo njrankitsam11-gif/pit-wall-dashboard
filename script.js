@@ -29,14 +29,14 @@ const countdownFn = setInterval(() => {
 // 3. Data Population
 
 const driversStandings = [
-    { pos: 1, name: "Andrea Kimi Antonelli", pts: 97, team: "mercedes", tag: "MER", flag: "🇮🇹" },
-    { pos: 2, name: "George Russell", pts: 84, team: "mercedes", tag: "MER", flag: "🇬🇧" },
-    { pos: 3, name: "Charles Leclerc", pts: 68, team: "ferrari", tag: "FER", flag: "🇲🇨" },
-    { pos: 4, name: "Lewis Hamilton", pts: 59, team: "ferrari", tag: "FER", flag: "🇬🇧" },
-    { pos: 5, name: "Max Verstappen", pts: 52, team: "redbull", tag: "RBR", flag: "🇳🇱" },
-    { pos: 6, name: "Lando Norris", pts: 48, team: "mclaren", tag: "MCL", flag: "🇬🇧" },
-    { pos: 7, name: "Oscar Piastri", pts: 35, team: "mclaren", tag: "MCL", flag: "🇦🇺" },
-    { pos: 8, name: "Fernando Alonso", pts: 22, team: "aston", tag: "AMR", flag: "🇪🇸" }
+    { pos: 1, name: "Andrea Kimi Antonelli", pts: 97, team: "mercedes", tag: "MER", flag: "🇮🇹", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Kimi_Antonelli_at_the_2025_US_Grand_Prix_in_Austin%2C_TX_%28cropped%29.jpg/500px-Kimi_Antonelli_at_the_2025_US_Grand_Prix_in_Austin%2C_TX_%28cropped%29.jpg" },
+    { pos: 2, name: "George Russell", pts: 84, team: "mercedes", tag: "MER", flag: "🇬🇧", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/KingsLeonSilverstne040724_%2828_of_112%29_%2853838006028%29_%28cropped%29.jpg/500px-KingsLeonSilverstne040724_%2828_of_112%29_%2853838006028%29_%28cropped%29.jpg" },
+    { pos: 3, name: "Charles Leclerc", pts: 68, team: "ferrari", tag: "FER", flag: "🇲🇨", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3978_by_Stepro_%28cropped2%29.jpg/500px-2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3978_by_Stepro_%28cropped2%29.jpg" },
+    { pos: 4, name: "Lewis Hamilton", pts: 59, team: "ferrari", tag: "FER", flag: "🇬🇧", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Prime_Minister_Keir_Starmer_meets_Sir_Lewis_Hamilton_%2854566928382%29_%28cropped%29.jpg/500px-Prime_Minister_Keir_Starmer_meets_Sir_Lewis_Hamilton_%2854566928382%29_%28cropped%29.jpg" },
+    { pos: 5, name: "Max Verstappen", pts: 52, team: "redbull", tag: "RBR", flag: "🇳🇱", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_%28medium_crop%29.jpg/500px-2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_%28medium_crop%29.jpg" },
+    { pos: 6, name: "Lando Norris", pts: 48, team: "mclaren", tag: "MCL", flag: "🇬🇧", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3968_by_Stepro_%28cropped2%29.jpg/500px-2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3968_by_Stepro_%28cropped2%29.jpg" },
+    { pos: 7, name: "Oscar Piastri", pts: 35, team: "mclaren", tag: "MCL", flag: "🇦🇺", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/2026_Chinese_GP_-_Oscar_Piastri_%28cropped%29_%28cropped%29.jpg/500px-2026_Chinese_GP_-_Oscar_Piastri_%28cropped%29_%28cropped%29.jpg" },
+    { pos: 8, name: "Fernando Alonso", pts: 22, team: "aston", tag: "AMR", flag: "🇪🇸", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Alonso-68_%2824710447098%29.jpg/500px-Alonso-68_%2824710447098%29.jpg" }
 ];
 
 const constructorsStandings = [
@@ -66,7 +66,7 @@ function renderStandings(containerId, data) {
     let html = '';
     data.forEach(item => {
         html += `
-            <li class="standing-row">
+            <li class="standing-row" data-img="${item.img || ''}">
                 <span class="standing-pos">${item.pos}</span>
                 <span class="standing-name"><span style="margin-right:8px;">${item.flag}</span>${item.name} <span class="team-tag ${item.team}">${item.tag}</span></span>
                 <span class="standing-pts">${item.pts} PTS</span>
@@ -109,3 +109,31 @@ window.switchTab = function(tabName) {
     document.querySelectorAll('.standings-content').forEach(content => content.classList.remove('active'));
     document.getElementById(`${tabName}-standings`).classList.add('active');
 };
+
+// Hover Preview Logic
+const hoverPreview = document.getElementById('hover-preview');
+const hoverImg = document.getElementById('hover-img');
+
+document.addEventListener('mousemove', (e) => {
+    // Offset the image slightly above the cursor
+    if (hoverPreview.classList.contains('show')) {
+        hoverPreview.style.left = e.clientX + 'px';
+        hoverPreview.style.top = e.clientY - 20 + 'px';
+    }
+});
+
+document.querySelectorAll('.standing-row').forEach(row => {
+    row.addEventListener('mouseenter', (e) => {
+        const imgSrc = row.getAttribute('data-img');
+        if (imgSrc) {
+            hoverImg.src = imgSrc;
+            hoverPreview.classList.add('show');
+            hoverPreview.style.left = e.clientX + 'px';
+            hoverPreview.style.top = e.clientY - 20 + 'px';
+        }
+    });
+
+    row.addEventListener('mouseleave', () => {
+        hoverPreview.classList.remove('show');
+    });
+});

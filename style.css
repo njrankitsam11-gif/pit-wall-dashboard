@@ -409,3 +409,33 @@ body {
     border-top: 1px solid var(--rule-color);
     margin-top: 3rem;
 }
+
+/* Hover Preview */
+.hover-preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -100%) scale(0.9);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 2px solid var(--accent-color);
+    border-radius: 4px;
+    overflow: hidden;
+    background: #000;
+    width: 150px;
+    height: 150px;
+}
+
+.hover-preview.show {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+}
+
+.hover-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
