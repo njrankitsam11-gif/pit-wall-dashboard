@@ -40,11 +40,11 @@ const driversStandings = [
 ];
 
 const constructorsStandings = [
-    { pos: 1, name: "Mercedes", pts: 181, team: "mercedes", tag: "MER", flag: "🇩🇪" },
-    { pos: 2, name: "Ferrari", pts: 127, team: "ferrari", tag: "FER", flag: "🇮🇹" },
-    { pos: 3, name: "McLaren", pts: 83, team: "mclaren", tag: "MCL", flag: "🇬🇧" },
-    { pos: 4, name: "Red Bull Racing", pts: 65, team: "redbull", tag: "RBR", flag: "🇦🇹" },
-    { pos: 5, name: "Aston Martin", pts: 31, team: "aston", tag: "AMR", flag: "🇬🇧" }
+    { pos: 1, name: "Mercedes", pts: 181, team: "mercedes", tag: "MER", flag: "🇩🇪", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/2024-08-24_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3434_by_Stepro.jpg/500px-2024-08-24_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3434_by_Stepro.jpg" },
+    { pos: 2, name: "Ferrari", pts: 127, team: "ferrari", tag: "FER", flag: "🇮🇹", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Carlos_Sainz_Chinese_GP_2024.jpg/500px-Carlos_Sainz_Chinese_GP_2024.jpg" },
+    { pos: 3, name: "McLaren", pts: 83, team: "mclaren", tag: "MCL", flag: "🇬🇧", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3805_by_Stepro.jpg/500px-2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3805_by_Stepro.jpg" },
+    { pos: 4, name: "Red Bull Racing", pts: 65, team: "redbull", tag: "RBR", flag: "🇦🇹", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Max_Verstappen_2024_Chinese_GP.jpg/500px-Max_Verstappen_2024_Chinese_GP.jpg" },
+    { pos: 5, name: "Aston Martin", pts: 31, team: "aston", tag: "AMR", flag: "🇬🇧", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/2024-08-24_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3318_by_Stepro.jpg/500px-2024-08-24_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3318_by_Stepro.jpg" }
 ];
 
 const calendar2026 = [
