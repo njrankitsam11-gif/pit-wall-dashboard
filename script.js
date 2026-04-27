@@ -29,22 +29,22 @@ const countdownFn = setInterval(() => {
 // 3. Data Population
 
 const driversStandings = [
-    { pos: 1, name: "Andrea Kimi Antonelli", pts: 97, team: "mercedes", tag: "MER" },
-    { pos: 2, name: "George Russell", pts: 84, team: "mercedes", tag: "MER" },
-    { pos: 3, name: "Charles Leclerc", pts: 68, team: "ferrari", tag: "FER" },
-    { pos: 4, name: "Lewis Hamilton", pts: 59, team: "ferrari", tag: "FER" },
-    { pos: 5, name: "Max Verstappen", pts: 52, team: "redbull", tag: "RBR" },
-    { pos: 6, name: "Lando Norris", pts: 48, team: "mclaren", tag: "MCL" },
-    { pos: 7, name: "Oscar Piastri", pts: 35, team: "mclaren", tag: "MCL" },
-    { pos: 8, name: "Fernando Alonso", pts: 22, team: "aston", tag: "AMR" }
+    { pos: 1, name: "Andrea Kimi Antonelli", pts: 97, team: "mercedes", tag: "MER", flag: "🇮🇹" },
+    { pos: 2, name: "George Russell", pts: 84, team: "mercedes", tag: "MER", flag: "🇬🇧" },
+    { pos: 3, name: "Charles Leclerc", pts: 68, team: "ferrari", tag: "FER", flag: "🇲🇨" },
+    { pos: 4, name: "Lewis Hamilton", pts: 59, team: "ferrari", tag: "FER", flag: "🇬🇧" },
+    { pos: 5, name: "Max Verstappen", pts: 52, team: "redbull", tag: "RBR", flag: "🇳🇱" },
+    { pos: 6, name: "Lando Norris", pts: 48, team: "mclaren", tag: "MCL", flag: "🇬🇧" },
+    { pos: 7, name: "Oscar Piastri", pts: 35, team: "mclaren", tag: "MCL", flag: "🇦🇺" },
+    { pos: 8, name: "Fernando Alonso", pts: 22, team: "aston", tag: "AMR", flag: "🇪🇸" }
 ];
 
 const constructorsStandings = [
-    { pos: 1, name: "Mercedes", pts: 181, team: "mercedes", tag: "MER" },
-    { pos: 2, name: "Ferrari", pts: 127, team: "ferrari", tag: "FER" },
-    { pos: 3, name: "McLaren", pts: 83, team: "mclaren", tag: "MCL" },
-    { pos: 4, name: "Red Bull Racing", pts: 65, team: "redbull", tag: "RBR" },
-    { pos: 5, name: "Aston Martin", pts: 31, team: "aston", tag: "AMR" }
+    { pos: 1, name: "Mercedes", pts: 181, team: "mercedes", tag: "MER", flag: "🇩🇪" },
+    { pos: 2, name: "Ferrari", pts: 127, team: "ferrari", tag: "FER", flag: "🇮🇹" },
+    { pos: 3, name: "McLaren", pts: 83, team: "mclaren", tag: "MCL", flag: "🇬🇧" },
+    { pos: 4, name: "Red Bull Racing", pts: 65, team: "redbull", tag: "RBR", flag: "🇦🇹" },
+    { pos: 5, name: "Aston Martin", pts: 31, team: "aston", tag: "AMR", flag: "🇬🇧" }
 ];
 
 const calendar2026 = [
@@ -68,7 +68,7 @@ function renderStandings(containerId, data) {
         html += `
             <li class="standing-row">
                 <span class="standing-pos">${item.pos}</span>
-                <span class="standing-name">${item.name} <span class="team-tag ${item.team}">${item.tag}</span></span>
+                <span class="standing-name"><span style="margin-right:8px;">${item.flag}</span>${item.name} <span class="team-tag ${item.team}">${item.tag}</span></span>
                 <span class="standing-pts">${item.pts} PTS</span>
             </li>
         `;
